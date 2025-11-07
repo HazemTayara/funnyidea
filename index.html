@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPACE MISSION CONTROL</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 15px;
+            background: #0a0a2a;
+            font-family: 'Orbitron', monospace;
+            color: #00ffea;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+                radial-gradient(2px 2px at 40px 70px, #fff, transparent),
+                radial-gradient(1px 1px at 90px 40px, #ddd, transparent),
+                radial-gradient(1px 1px at 130px 80px, #fff, transparent),
+                radial-gradient(2px 2px at 160px 30px, #eee, transparent);
+            background-size: 200px 100px;
+            animation: twinkle 4s infinite;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .control-panel {
+            background: linear-gradient(135deg, #001122 0%, #003344 100%);
+            border: 3px solid #00ffea;
+            border-radius: 15px;
+            padding: 20px 15px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow:
+                0 0 20px #00ffea,
+                inset 0 0 15px rgba(0, 255, 234, 0.1);
+            position: relative;
+            z-index: 10;
+            margin: 20px auto;
+        }
+
+        /* Mobile First */
+        .panel-title {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 8px #00ffea;
+            background: linear-gradient(90deg, #00ffea, #00aaff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .mission-status {
+            background: #000811;
+            border: 2px solid #00aaff;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 15px 0;
+            font-size: 12px;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .code-display {
+            background: #001122;
+            border: 2px solid #00ff88;
+            border-radius: 8px;
+            padding: 15px 10px;
+            margin: 15px 0;
+            font-size: 16px;
+            letter-spacing: 3px;
+            text-align: center;
+            min-height: 25px;
+            box-shadow: inset 0 0 8px rgba(0, 255, 136, 0.3);
+            font-weight: bold;
+            word-break: break-all;
+        }
+
+        .button-cluster {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .space-button {
+            background: linear-gradient(145deg, #004466, #002244);
+            border: 2px solid #00aaff;
+            border-radius: 12px;
+            color: #00ffea;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 15px 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Orbitron', monospace;
+            text-shadow: 0 0 5px #00ffea;
+            box-shadow:
+                0 4px 0 #001933,
+                0 0 8px rgba(0, 170, 255, 0.5);
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .access-button {
+            background: linear-gradient(145deg, #00aa44, #008833);
+            border: 2px solid #00ff88;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow:
+                0 4px 0 #006622,
+                0 0 12px rgba(0, 255, 136, 0.5);
+            margin-top: 10px;
+        }
+
+        .counter {
+            text-align: center;
+            font-size: 12px;
+            margin: 8px 0;
+            color: #00aaff;
+        }
+
+        /* Tablet */
+        @media (min-width: 768px) {
+            .control-panel {
+                padding: 25px 20px;
+                max-width: 500px;
+                border-radius: 20px;
+            }
+
+            .panel-title {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+
+            .mission-status {
+                font-size: 14px;
+                padding: 15px;
+            }
+
+            .code-display {
+                font-size: 18px;
+                padding: 20px 15px;
+            }
+
+            .button-cluster {
+                gap: 15px;
+                margin: 25px 0;
+            }
+
+            .space-button {
+                font-size: 18px;
+                padding: 20px;
+            }
+
+            .access-button {
+                font-size: 16px;
+                padding: 15px 25px;
+            }
+
+            .counter {
+                font-size: 14px;
+            }
+        }
+
+        /* Desktop */
+        @media (min-width: 1024px) {
+            .control-panel {
+                padding: 30px 25px;
+                max-width: 550px;
+            }
+
+            .panel-title {
+                font-size: 24px;
+            }
+
+            .space-button {
+                font-size: 20px;
+            }
+        }
+
+        /* Interactive States */
+        .space-button:hover {
+            transform: translateY(2px);
+            box-shadow:
+                0 2px 0 #001933,
+                0 0 12px rgba(0, 255, 234, 0.8);
+            background: linear-gradient(145deg, #005577, #003355);
+        }
+
+        .space-button:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #001933;
+        }
+
+        .access-button:hover {
+            transform: translateY(2px);
+            box-shadow:
+                0 2px 0 #006622,
+                0 0 15px rgba(0, 255, 136, 0.8);
+        }
+
+        .access-button:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #006622;
+        }
+
+        .scanning-beam {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ffea, transparent);
+            animation: scan 3s infinite;
+        }
+
+        @keyframes scan {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        .signal-bars {
+            display: flex;
+            justify-content: center;
+            gap: 2px;
+            margin: 8px 0;
+            height: 15px;
+        }
+
+        .bar {
+            width: 3px;
+            background: #00ffea;
+            animation: signal 2s infinite;
+        }
+
+        .bar:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .bar:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .bar:nth-child(4) {
+            animation-delay: 0.6s;
+        }
+
+        .bar:nth-child(5) {
+            animation-delay: 0.8s;
+        }
+
+        @keyframes signal {
+
+            0%,
+            100% {
+                height: 3px;
+                opacity: 0.3;
+            }
+
+            50% {
+                height: 15px;
+                opacity: 1;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .signal-bars {
+                height: 20px;
+                gap: 3px;
+            }
+
+            .bar {
+                width: 4px;
+            }
+
+            @keyframes signal {
+
+                0%,
+                100% {
+                    height: 5px;
+                    opacity: 0.3;
+                }
+
+                50% {
+                    height: 20px;
+                    opacity: 1;
+                }
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="stars"></div>
+
+    <div class="control-panel">
+        <div class="scanning-beam"></div>
+
+        <div class="panel-title">🚀 Mission Control 🚀</div>
+
+        <div class="mission-status">
+            ⚡ TRANSMISSION RECEIVED: Enter coordinates for hyperspace jump
+        </div>
+
+        <div class="signal-bars">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
+        <div class="counter" id="counter">Sequence: 0/11</div>
+        <div class="code-display" id="codeDisplay">___________</div>
+
+        <div class="button-cluster">
+            <button class="space-button" onclick="pressButton(1)">1</button>
+            <button class="space-button" onclick="pressButton(2)">2</button>
+            <button class="space-button" onclick="pressButton(3)">3</button>
+        </div>
+
+        <button class="access-button" onclick="checkCode()">
+            INITIATE HYPERSPACE
+        </button>
+
+        <div class="counter" style="margin-top: 12px; font-size: 11px;">
+            🔒 Secure transmission protocol active
+        </div>
+    </div>
+
+    <script>
+        let enteredCode = '';
+        const correctCode = '12232122232';
+        const maxLength = correctCode.length;
+
+        // Sound objects
+        const sounds = {
+            1: new Audio('1.mp3'),
+            2: new Audio('2.mp3'),
+            3: new Audio('3.mp3')
+        };
+
+        // Preload sounds
+        Object.values(sounds).forEach(sound => {
+            sound.load();
+            sound.onerror = function () {
+                console.log('Sound file not found, using fallback beep');
+            };
+        });
+
+        function playSound(buttonNumber) {
+            if (sounds[buttonNumber]) {
+                sounds[buttonNumber].currentTime = 0;
+                sounds[buttonNumber].play().catch(error => {
+                    playFallbackSound(buttonNumber);
+                });
+            } else {
+                playFallbackSound(buttonNumber);
+            }
+        }
+
+        function playFallbackSound(buttonNumber) {
+            const context = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = context.createOscillator();
+            const gainNode = context.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(context.destination);
+
+            oscillator.frequency.value = 300 + (buttonNumber * 150);
+            oscillator.type = 'sine';
+
+            gainNode.gain.setValueAtTime(0.2, context.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 0.4);
+
+            oscillator.start(context.currentTime);
+            oscillator.stop(context.currentTime + 0.4);
+        }
+
+        function pressButton(number) {
+            if (enteredCode.length >= maxLength) {
+                enteredCode = '';
+            }
+
+            enteredCode += number;
+            updateDisplay();
+            playSound(number);
+
+            // Visual feedback
+            const button = event.target;
+            button.style.background = 'linear-gradient(145deg, #00ff88, #00aa44)';
+            button.style.borderColor = '#00ffaa';
+            setTimeout(() => {
+                button.style.background = 'linear-gradient(145deg, #004466, #002244)';
+                button.style.borderColor = '#00aaff';
+            }, 200);
+        }
+
+        function updateDisplay() {
+            const display = document.getElementById('codeDisplay');
+            const counter = document.getElementById('counter');
+
+            let displayText = enteredCode;
+            while (displayText.length < maxLength) {
+                displayText += '_';
+            }
+
+            // Add spaces for readability
+            displayText = displayText.split('').join(' ');
+            display.textContent = displayText;
+            counter.textContent = `Sequence: ${enteredCode.length}/${maxLength}`;
+
+            // Pulsing effect when complete
+            if (enteredCode.length === maxLength) {
+                display.style.animation = 'pulse 1s infinite';
+            } else {
+                display.style.animation = 'none';
+            }
+        }
+
+        function checkCode() {
+            if (enteredCode === correctCode) {
+                // Success sequence
+                const display = document.getElementById('codeDisplay');
+                display.style.background = 'linear-gradient(145deg, #00aa44, #008833)';
+                display.style.borderColor = '#00ff88';
+                display.style.boxShadow = '0 0 20px #00ff88';
+                display.style.color = '#ffffff';
+
+                setTimeout(() => {
+                    alert('🌌 HYPERSPACE ENGAGED! Navigating to target coordinates...');
+                    window.location.href = 'success.html';
+                }, 600);
+
+            } else {
+                // Failure sequence
+                const display = document.getElementById('codeDisplay');
+                display.style.background = 'linear-gradient(145deg, #aa0044, #880033)';
+                display.style.borderColor = '#ff0088';
+                display.style.boxShadow = '0 0 20px #ff0088';
+                display.style.animation = 'shake 0.5s';
+
+                setTimeout(() => {
+                    alert('⚠️ NAVIGATION ERROR! Coordinate mismatch detected!');
+                    display.style.background = '#001122';
+                    display.style.borderColor = '#00ff88';
+                    display.style.boxShadow = 'inset 0 0 8px rgba(0, 255, 136, 0.3)';
+                    display.style.animation = 'none';
+                    enteredCode = '';
+                    updateDisplay();
+                }, 800);
+            }
+        }
+
+        // Add animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0%, 100% { opacity: 1; transform: scale(1); }
+                50% { opacity: 0.8; transform: scale(1.02); }
+            }
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-5px); }
+                75% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize
+        updateDisplay();
+    </script>
+</body>
+
+</html>

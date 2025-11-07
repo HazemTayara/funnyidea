@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MISSION ACCOMPLISHED! 🚀</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #0a0a2a;
+            font-family: 'Orbitron', monospace;
+            color: #00ffea;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+                radial-gradient(2px 2px at 40px 70px, #fff, transparent),
+                radial-gradient(1px 1px at 90px 40px, #ddd, transparent),
+                radial-gradient(1px 1px at 130px 80px, #fff, transparent),
+                radial-gradient(2px 2px at 160px 30px, #eee, transparent);
+            background-size: 200px 100px;
+            animation: twinkle 4s infinite;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .success-container {
+            background: linear-gradient(135deg, #001122 0%, #003344 100%);
+            border: 3px solid #00ff88;
+            border-radius: 20px;
+            padding: 25px 20px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow:
+                0 0 30px #00ff88,
+                inset 0 0 20px rgba(0, 255, 136, 0.2);
+            position: relative;
+            z-index: 10;
+            margin: 20px auto;
+        }
+
+        /* Mobile First */
+        .title {
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px #00ff88;
+            background: linear-gradient(90deg, #00ff88, #00ffea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleGlow 2s infinite;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            margin-bottom: 20px;
+            color: #00aaff;
+            text-shadow: 0 0 8px #00aaff;
+            line-height: 1.4;
+        }
+
+        .alien-party {
+            font-size: 40px;
+            margin: 20px 0;
+            animation: party 3s infinite;
+        }
+
+        .mission-data {
+            background: #000811;
+            border: 2px solid #00aaff;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: left;
+            font-size: 12px;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            padding: 4px 0;
+            border-bottom: 1px solid #00aaff33;
+        }
+
+        .achievement-badge {
+            background: linear-gradient(135deg, #ff0088, #00aaff);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            animation: badgeSpin 4s infinite;
+            box-shadow: 0 0 15px #ff0088;
+        }
+
+        .spaceship {
+            font-size: 35px;
+            animation: launch 4s infinite;
+            margin: 15px 0;
+        }
+
+        .next-mission {
+            background: linear-gradient(145deg, #00aa44, #008833);
+            border: 2px solid #00ff88;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow:
+                0 4px 0 #006622,
+                0 0 15px rgba(0, 255, 136, 0.5);
+            font-family: 'Orbitron', monospace;
+            width: 100%;
+            max-width: 250px;
+        }
+
+        /* Tablet */
+        @media (min-width: 768px) {
+            .success-container {
+                padding: 30px 25px;
+                max-width: 500px;
+            }
+
+            .title {
+                font-size: 32px;
+                letter-spacing: 3px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+
+            .alien-party {
+                font-size: 50px;
+            }
+
+            .mission-data {
+                font-size: 14px;
+                padding: 20px;
+            }
+
+            .achievement-badge {
+                width: 70px;
+                height: 70px;
+                font-size: 35px;
+            }
+
+            .spaceship {
+                font-size: 45px;
+            }
+        }
+
+        /* Desktop */
+        @media (min-width: 1024px) {
+            .success-container {
+                padding: 40px 35px;
+                max-width: 550px;
+            }
+
+            .title {
+                font-size: 36px;
+            }
+
+            .alien-party {
+                font-size: 60px;
+            }
+
+            .achievement-badge {
+                width: 80px;
+                height: 80px;
+                font-size: 40px;
+            }
+        }
+
+        /* Animations */
+        @keyframes titleGlow {
+
+            0%,
+            100% {
+                text-shadow: 0 0 15px #00ff88;
+            }
+
+            50% {
+                text-shadow: 0 0 25px #00ffea, 0 0 35px #00ff88;
+            }
+        }
+
+        @keyframes party {
+
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+
+            25% {
+                transform: scale(1.1) rotate(-5deg);
+            }
+
+            50% {
+                transform: scale(1.15) rotate(5deg);
+            }
+
+            75% {
+                transform: scale(1.1) rotate(-3deg);
+            }
+        }
+
+        @keyframes badgeSpin {
+            0% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(180deg) scale(1.05);
+            }
+
+            100% {
+                transform: rotate(360deg) scale(1);
+            }
+        }
+
+        @keyframes launch {
+            0% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-10px) scale(1.05);
+            }
+
+            100% {
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .celebration-beams {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .beam {
+            position: absolute;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(transparent, #00ff88, transparent);
+            animation: beamMove 3s infinite;
+        }
+
+        .beam:nth-child(1) {
+            left: 20%;
+            animation-delay: 0s;
+        }
+
+        .beam:nth-child(2) {
+            left: 40%;
+            animation-delay: 0.5s;
+        }
+
+        .beam:nth-child(3) {
+            left: 60%;
+            animation-delay: 1s;
+        }
+
+        .beam:nth-child(4) {
+            left: 80%;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes beamMove {
+            0% {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: #ff0088;
+            animation: confettiFall 5s infinite;
+            z-index: 5;
+        }
+
+        .confetti:nth-child(odd) {
+            background: #00ff88;
+        }
+
+        .confetti:nth-child(even) {
+            background: #00aaff;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .mission-complete {
+            font-size: 12px;
+            color: #00aaff;
+            margin-top: 15px;
+            text-shadow: 0 0 5px #00aaff;
+            line-height: 1.4;
+        }
+
+        @media (min-width: 768px) {
+            .mission-complete {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="stars"></div>
+
+    <!-- Confetti -->
+    <div class="confetti" style="left: 10%"></div>
+    <div class="confetti" style="left: 20%"></div>
+    <div class="confetti" style="left: 30%"></div>
+    <div class="confetti" style="left: 40%"></div>
+    <div class="confetti" style="left: 50%"></div>
+    <div class="confetti" style="left: 60%"></div>
+    <div class="confetti" style="left: 70%"></div>
+    <div class="confetti" style="left: 80%"></div>
+    <div class="confetti" style="left: 90%"></div>
+
+    <div class="success-container">
+        <div class="celebration-beams">
+            <div class="beam"></div>
+            <div class="beam"></div>
+            <div class="beam"></div>
+            <div class="beam"></div>
+        </div>
+
+        <div class="achievement-badge">🏆</div>
+
+        <div class="title">Mission Accomplished!</div>
+
+        <div class="subtitle">
+            🌌 HYPERSPACE JUMP SUCCESSFUL! 🌌
+        </div>
+
+        <div class="spaceship">🚀</div>
+
+        <div class="alien-party">
+            👽🎉👾🎊🛸
+        </div>
+
+        <div class="mission-data">
+            <div class="data-row">
+                <span class="data-label">Mission Code:</span>
+                <span class="data-value">#12232122232</span>
+            </div>
+            <div class="data-row">
+                <span class="data-label">Coordinates:</span>
+                <span class="data-value">Alpha Centauri</span>
+            </div>
+            <div class="data-row">
+                <span class="data-label">Travel Time:</span>
+                <span class="data-value">4.3 Light Years</span>
+            </div>
+            <div class="data-row">
+                <span class="data-label">Fuel:</span>
+                <span class="data-value">99.9% Optimal</span>
+            </div>
+            <div class="data-row">
+                <span class="data-label">Aliens:</span>
+                <span class="data-value">FRIENDLY 👽</span>
+            </div>
+            <div class="data-row">
+                <span class="data-label">Reward:</span>
+                <span class="data-value">SPACE COOKIES 🍪</span>
+            </div>
+        </div>
+
+        <div class="mission-complete">
+            ⭐ CONGRATULATIONS SPACE EXPLORER! ⭐<br>
+            You've successfully navigated the cosmic coordinates!
+        </div>
+
+        <button class="next-mission" onclick="startNewMission()">
+            LAUNCH NEXT MISSION
+        </button>
+
+        <div class="mission-complete" style="margin-top: 15px; font-size: 11px;">
+            Transmission secured. Earth thanks you! 🌍
+        </div>
+    </div>
+
+    <script>
+        function createConfetti() {
+            for (let i = 0; i < 15; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.animationDelay = Math.random() * 5 + 's';
+                document.body.appendChild(confetti);
+            }
+        }
+
+        function playVictorySound() {
+            const context = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator1 = context.createOscillator();
+            const oscillator2 = context.createOscillator();
+            const gainNode = context.createGain();
+
+            oscillator1.connect(gainNode);
+            oscillator2.connect(gainNode);
+            gainNode.connect(context.destination);
+
+            oscillator1.frequency.value = 523.25;
+            oscillator2.frequency.value = 659.25;
+            oscillator1.type = 'sine';
+            oscillator2.type = 'sine';
+
+            gainNode.gain.setValueAtTime(0.3, context.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 2);
+
+            oscillator1.start(context.currentTime);
+            oscillator2.start(context.currentTime);
+            oscillator1.stop(context.currentTime + 2);
+            oscillator2.stop(context.currentTime + 2);
+        }
+
+        function startNewMission() {
+            const button = event.target;
+            button.style.background = 'linear-gradient(145deg, #ff0088, #00aaff)';
+            button.style.boxShadow = '0 0 30px #ff0088';
+
+            setTimeout(() => {
+                alert('🌠 PREPARING FOR NEW SPACE ADVENTURE! 🌠');
+                window.location.href = 'index.html';
+            }, 800);
+        }
+
+        // Initialize
+        createConfetti();
+        playVictorySound();
+        setInterval(createConfetti, 3000);
+    </script>
+</body>
+
+</html>
